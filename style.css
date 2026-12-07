@@ -1,6 +1,6 @@
 :root{--bg:#f6f3ea;--ink:#1d2a1f;--muted:#68705f;--green:#2f6b3a;--line:#e4dfd0}
 @media (prefers-color-scheme:dark){:root{--bg:#141a15;--ink:#e9eee5;--muted:#a3ab9b;--green:#8fcf7a;--line:#2b3329}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
 main{max-width:720px;margin:0 auto;padding:40px 16px 64px}
 .eyebrow{font-weight:800;letter-spacing:2px;color:var(--green);font-size:13px;margin:0}
 h1{font-size:32px;line-height:1.2;margin:8px 0 16px}
@@ -11,3 +11,25 @@ h2{font-size:21px;margin:32px 0 8px;padding-top:16px;border-top:1px solid var(--
 a{color:var(--green)}
 .muted{color:var(--muted);font-size:14px}
 li{margin:4px 0}
+.plans{display:grid;grid-template-columns:1fr 1fr;margin:16px 0;border:1px solid var(--line)}
+.plan{box-sizing:border-box;padding:16px 16px 18px}
+.plan + .plan{border-left:1px solid var(--line)}
+.plan-pro{box-shadow:inset 0 3px 0 var(--green)}
+.plan h3{margin:0;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--green)}
+.price{font-size:28px;line-height:1.15;font-weight:800;margin:10px 0 0;letter-spacing:-0.02em}
+.price + .price{margin-top:2px}
+.price span{font-size:15px;font-weight:600;letter-spacing:0;color:var(--muted)}
+.trial{margin:8px 0 0;font-weight:700;color:var(--green)}
+.split{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.plan ul{margin:6px 0 0;padding-left:1.2em}
+.compare{margin:8px 0 16px;border-top:1px solid var(--line)}
+.compare-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr) minmax(0,.85fr);gap:8px 16px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.compare-head{font-size:13px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
+.compare-row [role="rowheader"]{font-weight:700}
+@media (max-width:600px){
+  .plans{grid-template-columns:1fr}
+  .plan + .plan{border-left:0;border-top:1px solid var(--line)}
+  .compare-head{display:none}
+  .compare-row{grid-template-columns:1fr;gap:8px;padding:14px 0}
+  .compare-row [role="cell"]::before{content:attr(data-plan);display:block;font-size:12px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--green)}
+}
