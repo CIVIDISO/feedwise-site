@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cividiso.github.io/feedwise-site/sitemap.xml
