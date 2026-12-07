@@ -5,12 +5,12 @@ main{max-width:720px;margin:0 auto;padding:40px 16px 64px}
 .eyebrow{font-weight:800;letter-spacing:2px;color:var(--green);font-size:13px;margin:0}
 h1{font-size:32px;line-height:1.2;margin:8px 0 16px}
 h2{font-size:21px;margin:32px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
-a{color:var(--green)}
-.muted{color:var(--muted);font-size:14px}
-li{margin:4px 0}
 .site-nav{display:flex;flex-wrap:wrap;column-gap:16px;row-gap:2px;margin:0 0 28px;font-size:15px}
 .site-nav a{display:inline-block;font-weight:600;padding:6px 0}
 .site-nav a[aria-current="page"]{font-weight:800}
+a{color:var(--green)}
+.muted{color:var(--muted);font-size:14px}
+li{margin:4px 0}
 .plans{display:grid;grid-template-columns:1fr 1fr;margin:16px 0;border:1px solid var(--line)}
 .plan{box-sizing:border-box;padding:16px 16px 18px}
 .plan + .plan{border-left:1px solid var(--line)}

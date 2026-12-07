@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garden N-P-K Calculator | Feedwise</title>
+<meta name="description" content="Convert a nitrogen, phosphate, or potash rate into the amount of an N-P-K fertilizer for one plant, a garden bed, or each gallon of liquid feed.">
+<link rel="canonical" href="https://cividiso.github.io/feedwise-site/tools/garden-npk-calculator.html">
+<meta property="og:title" content="Garden N-P-K Calculator | Feedwise">
+<meta property="og:description" content="Convert a nitrogen, phosphate, or potash rate into the amount of an N-P-K fertilizer for one plant, a garden bed, or each gallon of liquid feed.">
+<meta property="og:url" content="https://cividiso.github.io/feedwise-site/tools/garden-npk-calculator.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which bag number should I target?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pick the nutrient you are trying to add. One product has a fixed ratio, so the other two nutrients come along in proportion to their percentages. The page shows those amounts too. It cannot hit three unrelated targets at once."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are phosphate and potash the same as elemental phosphorus and potassium?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. US labels use phosphate (P2O5) and potash (K2O). This page also shows the elemental amounts using P = P2O5 x 0.436 and K = K2O x 0.830. Those are the rounded factors used in extension math. P2O5 is 43.6 percent phosphorus, and K2O is 83.0 percent potassium."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is a liquid per gallon calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The N-P-K on a liquid is still percent by weight. Parts per million is milligrams of that nutrient per liter of the mixed solution. The page converts that into a weight of product, then into teaspoons, tablespoons, fluid ounces, and milliliters using the pounds per US gallon you enter from the label. It does not assume a density. One US gallon is 3.785 liters, not an imperial gallon."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I scoop granules with a teaspoon?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not from this page. Two fertilizers with the same analysis can have different weights per teaspoon. Weigh the product, or use the spoon rate printed on that label."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a per-plant result include every plant?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The total is the amount for one plant multiplied by the number of plants you enter. It is not a soil-test rate and it is not a label rate. You still have to stay inside what the label allows."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+<nav class="site-nav" aria-label="Pages">
+<a href="../index.html">Support</a>
+<a href="../pricing.html">Pricing</a>
+<a href="../privacy.html">Privacy</a>
+<a href="../terms.html">Terms</a>
+<a href="./">Free tools</a>
+</nav>
+<p class="eyebrow">FEEDWISE</p>
+<h1>Garden N-P-K calculator</h1>
+<p>Convert a nutrient rate you already chose into a weight of product for each plant, a bed, or each gallon of a liquid mix. Any N-P-K works. You pick which of the three numbers is the target.</p>
+<nav class="tool-nav" aria-label="Calculators">
+<a href="lawn-fertilizer-calculator.html">Lawn</a>
+<a href="garden-npk-calculator.html" aria-current="page">Garden</a>
+<a href="fertilizer-cost-comparison.html">Cost</a>
+</nav>
+
+<h2>How to use this calculator</h2>
+<ol>
+<li>Enter the N-P-K from the label. The numbers are percent by weight.</li>
+<li>Choose the nutrient you want to supply: nitrogen, phosphate (P2O5), or potash (K2O).</li>
+<li>Choose per plant, per bed, or per gallon of finished solution.</li>
+<li>For a liquid, enter the product weight in pounds per US gallon from the label. The analysis is by weight, so a volume needs that figure.</li>
+</ol>
+<p>Example, per plant: 4 plants and 2 grams of nitrogen each, from a 10-10-10. Product per plant = 2 / 0.10 = 20 grams. Four plants need 80 grams. Each plant also gets 2 grams of phosphate (P2O5) and 2 grams of potash (K2O).</p>
+<p>Example, per gallon: 100 ppm nitrogen from a 4-0-0 liquid that weighs 10 pounds per US gallon. Each finished gallon needs 9.46 grams of product, about 7.90 mL.</p>
+
+<h2>Calculator</h2>
+<form id="garden-form" autocomplete="off">
+<fieldset>
+<legend>Label</legend>
+<div class="npk">
+<label><span>N %</span><input id="n" inputmode="decimal"></label>
+<label><span>P2O5 %</span><input id="p" inputmode="decimal"></label>
+<label><span>K2O %</span><input id="k" inputmode="decimal"></label>
+</div>
+</fieldset>
+<fieldset>
+<legend>Nutrient to supply</legend>
+<label class="choice"><input type="radio" name="nutrient" value="n" checked> Nitrogen (N)</label>
+<label class="choice"><input type="radio" name="nutrient" value="p"> Phosphate (P2O5)</label>
+<label class="choice"><input type="radio" name="nutrient" value="k"> Potash (K2O)</label>
+</fieldset>
+<fieldset>
+<legend>Where you are applying it</legend>
+<label class="choice"><input type="radio" name="mode" value="plant" checked> Per plant</label>
+<label class="choice"><input type="radio" name="mode" value="bed"> Per bed</label>
+<label class="choice"><input type="radio" name="mode" value="gallon"> Per gallon of liquid</label>
+</fieldset>
+<fieldset id="panel-plant">
+<legend>Per plant</legend>
+<div class="fields">
+<label><span>Nutrient per plant</span><input id="amount" inputmode="decimal"></label>
+<label><span>Unit</span>
+<select id="amount-unit">
+<option value="g">grams</option>
+<option value="oz">ounces</option>
+<option value="lb">pounds</option>
+</select>
+</label>
+<label><span>Number of plants</span><input id="plants" inputmode="decimal" placeholder="1"></label>
+</div>
+<p class="muted">Blank means 1 plant. The result is a weight. Spoon measures depend on the product, so they are not estimated here.</p>
+</fieldset>
+<fieldset id="panel-bed" hidden>
+<legend>Per bed</legend>
+<div class="fields">
+<label><span>Bed area</span><input id="bed-area" inputmode="decimal"></label>
+<label><span>Area unit</span>
+<select id="bed-unit">
+<option value="sqft">square feet</option>
+<option value="m2">square meters</option>
+</select>
+</label>
+<label><span>Nutrient rate</span><input id="bed-rate" inputmode="decimal"></label>
+<label><span>Rate unit</span>
+<select id="bed-rate-unit">
+<option value="lbPer1000">lb per 1,000 sq ft</option>
+<option value="gPerM2">grams per square meter</option>
+</select>
+</label>
+</div>
+<p class="muted">Switching units does not convert a number you already typed. The result shows the rate in both units.</p>
+</fieldset>
+<fieldset id="panel-gallon" hidden>
+<legend>Per gallon of finished solution</legend>
+<div class="fields">
+<label><span>Target in the solution</span><input id="mix-amount" inputmode="decimal"></label>
+<label><span>Unit</span>
+<select id="mix-unit">
+<option value="ppm">ppm (mg per liter)</option>
+<option value="gPerGal">grams per US gallon</option>
+</select>
+</label>
+<label><span>Product, pounds per US gallon</span><input id="density" inputmode="decimal"></label>
+<label><span>Gallons of solution to mix</span><input id="gallons" inputmode="decimal" placeholder="1"></label>
+<label><span>Specific gravity, optional</span><input id="sg" inputmode="decimal"></label>
+</div>
+<p class="muted">Blank gallons means 1. Specific gravity times 8.3454 estimates pounds per US gallon. One US gallon of water weighs 8.3454 lb at 1 g/mL. Use the label figure when you have it.</p>
+<button type="button" id="use-sg">Fill pounds per gallon from specific gravity</button>
+</fieldset>
+<div class="actions">
+<button type="submit">Calculate</button>
+<button type="button" id="example">Fill the 4-plant example</button>
+</div>
+</form>
+<div id="results" aria-live="polite"></div>
+<noscript><p>Turn on JavaScript to calculate. The math runs on this page.</p></noscript>
+
+<h2>Assumptions</h2>
+<ul>
+<li>N-P-K is percent by weight. Phosphate on the label is P2O5 and potash is K2O.</li>
+<li>Elemental phosphorus = P2O5 x 0.436. Elemental potassium = K2O x 0.830.</li>
+<li>1 ounce = 28.3495 grams, which is 1/16 of the international pound (453.59237 g).</li>
+<li>1 square meter = 10.7639 square feet. 1 pound per 1,000 square feet = 4.882 grams per square meter.</li>
+<li>A gallon on this page is a US gallon, 3.785 liters. There are 768 US teaspoons and 256 US tablespoons in a gallon.</li>
+<li>Liquid volume uses the pounds per gallon you enter. The page does not assume a density.</li>
+<li>The per-gallon amount is the product inside one gallon of finished solution.</li>
+</ul>
+
+<h2>Common questions</h2>
+<h3>Which bag number should I target?</h3>
+<p>Pick the nutrient you are trying to add. One product has a fixed ratio, so the other two nutrients come along in proportion to their percentages. The page shows those amounts too. It cannot hit three unrelated targets at once.</p>
+<h3>Are phosphate and potash the same as elemental phosphorus and potassium?</h3>
+<p>No. US labels use phosphate (P2O5) and potash (K2O). This page also shows the elemental amounts using P = P2O5 x 0.436 and K = K2O x 0.830. Those are the rounded factors used in extension math. P2O5 is 43.6 percent phosphorus, and K2O is 83.0 percent potassium.</p>
+<h3>How is a liquid per gallon calculated?</h3>
+<p>The N-P-K on a liquid is still percent by weight. Parts per million is milligrams of that nutrient per liter of the mixed solution. The page converts that into a weight of product, then into teaspoons, tablespoons, fluid ounces, and milliliters using the pounds per US gallon you enter from the label. It does not assume a density. One US gallon is 3.785 liters, not an imperial gallon.</p>
+<h3>Can I scoop granules with a teaspoon?</h3>
+<p>Not from this page. Two fertilizers with the same analysis can have different weights per teaspoon. Weigh the product, or use the spoon rate printed on that label.</p>
+<h3>Does a per-plant result include every plant?</h3>
+<p>The total is the amount for one plant multiplied by the number of plants you enter. It is not a soil-test rate and it is not a label rate. You still have to stay inside what the label allows.</p>
+
+<h2>Need a rate, not just the math?</h2>
+<p>Feedwise is an iPhone app that looks at a photo of your plant, lawn or crop and tells you which fertilizer ratio (N-P-K) to use, how much for your pots, garden or acreage, and when to apply it based on local soil and the weather forecast. These calculators only do the arithmetic for numbers you enter.</p>
+<p><a class="cta" href="https://apps.apple.com/app/id6820651667">Download Feedwise on the App Store</a></p>
+
+<p class="muted"><a href="./">Free tools</a> · <a href="../index.html">Support</a> · <a href="../pricing.html">Pricing</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="../terms.html">Terms of Use</a></p>
+</main>
+<script src="calc.js"></script>
+<script src="ui.js"></script>
+<script src="garden.js"></script>
+</body>
+</html>

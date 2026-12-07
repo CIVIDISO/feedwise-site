@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lawn Fertilizer Calculator | Feedwise</title>
+<meta name="description" content="Calculate how many pounds and bags of fertilizer a lawn needs from its area, the bag N-P-K, and a target in pounds of nitrogen per 1,000 square feet.">
+<link rel="canonical" href="https://cividiso.github.io/feedwise-site/tools/lawn-fertilizer-calculator.html">
+<meta property="og:title" content="Lawn Fertilizer Calculator | Feedwise">
+<meta property="og:description" content="Calculate how many pounds and bags of fertilizer a lawn needs from its area, the bag N-P-K, and a target in pounds of nitrogen per 1,000 square feet.">
+<meta property="og:url" content="https://cividiso.github.io/feedwise-site/tools/lawn-fertilizer-calculator.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What do the three numbers on a fertilizer bag mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are percents by weight. The first is nitrogen (N), the second is phosphate (P2O5), and the third is potash (K2O). A 24-0-6 bag is 24 percent nitrogen by weight. The middle and last numbers are oxide forms, not elemental phosphorus and potassium."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does this page turn a nitrogen rate into bags?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pounds of nitrogen = (square feet / 1,000) x pounds of nitrogen per 1,000 square feet. Pounds of product = pounds of nitrogen / (nitrogen percent / 100). Bags to buy = that weight / the bag weight, rounded up to a whole bag. One square meter is converted as 10.7639 square feet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What nitrogen rate should I type?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This page does not choose one. About 0.5 to 1 pound of nitrogen per 1,000 square feet is a common single application for many home lawns, and it still depends on the grass, the season, and the label. Follow the bag, and for a large lawn check with a soil test or your county extension office."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is there no spreader setting?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A setting number belongs to one spreader model and one walking speed. The page gives pounds of product per 1,000 square feet so you can find that rate on your bag's chart. A setting from a different spreader can apply much more or much less than you intended."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this a recommendation from Feedwise?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It only does the arithmetic for a rate you entered. It does not see your lawn, your soil, or the label limits. The Feedwise app can suggest a ratio and a rate from a photo, local soil, and the forecast. Either way, follow the product label."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+<nav class="site-nav" aria-label="Pages">
+<a href="../index.html">Support</a>
+<a href="../pricing.html">Pricing</a>
+<a href="../privacy.html">Privacy</a>
+<a href="../terms.html">Terms</a>
+<a href="./">Free tools</a>
+</nav>
+<p class="eyebrow">FEEDWISE</p>
+<h1>Lawn fertilizer calculator</h1>
+<p>Enter the lawn area, the three numbers on the bag, and how many pounds of nitrogen you want per 1,000 square feet. The page returns the pounds of that product and how many bags that is.</p>
+<nav class="tool-nav" aria-label="Calculators">
+<a href="lawn-fertilizer-calculator.html" aria-current="page">Lawn</a>
+<a href="garden-npk-calculator.html">Garden</a>
+<a href="fertilizer-cost-comparison.html">Cost</a>
+</nav>
+
+<h2>How to use this calculator</h2>
+<ol>
+<li>Measure the lawn in square feet or square meters. Length times width works for a rectangle. Add the pieces together when the lawn is not one rectangle.</li>
+<li>Read the three numbers on the bag. They are percent by weight of nitrogen, phosphate (P2O5), and potash (K2O).</li>
+<li>Enter the nitrogen rate you want, in pounds of nitrogen per 1,000 square feet, and the weight of one bag.</li>
+<li>Match the result, in pounds of product per 1,000 square feet, to the spreader chart on that bag. To check a setting, weigh how much you spread on a measured strip and scale it up to 1,000 square feet.</li>
+</ol>
+<p>Example: 5,000 square feet, a 24-0-6, and 1 pound of nitrogen per 1,000 square feet. Nitrogen needed = 5 pounds. Product = 5 / 0.24 = 20.83 pounds. At 15 pounds a bag, that is 1.39 bags, so you buy 2. One bag covers 3,600 square feet at this rate.</p>
+
+<h2>Calculator</h2>
+<form id="lawn-form" autocomplete="off">
+<fieldset>
+<legend>Lawn area</legend>
+<div class="fields">
+<label><span>Area</span><input id="area" inputmode="decimal"></label>
+<label><span>Unit</span>
+<select id="area-unit">
+<option value="sqft">square feet</option>
+<option value="m2">square meters</option>
+</select>
+</label>
+<label><span>Length, same unit</span><input id="length" inputmode="decimal"></label>
+<label><span>Width, same unit</span><input id="width" inputmode="decimal"></label>
+</div>
+<p class="muted">Length times width fills the area. Switching the unit does not convert the number already typed.</p>
+</fieldset>
+<fieldset>
+<legend>Bag</legend>
+<div class="npk">
+<label><span>N %</span><input id="n" inputmode="decimal"></label>
+<label><span>P2O5 %</span><input id="p" inputmode="decimal"></label>
+<label><span>K2O %</span><input id="k" inputmode="decimal"></label>
+</div>
+<div class="fields">
+<label><span>Bag weight</span><input id="bag" inputmode="decimal"></label>
+<label><span>Bag unit</span>
+<select id="bag-unit">
+<option value="lb">pounds</option>
+<option value="kg">kilograms</option>
+</select>
+</label>
+</div>
+</fieldset>
+<fieldset>
+<legend>Nitrogen rate</legend>
+<label><span>Pounds of nitrogen per 1,000 sq ft</span><input id="rate" inputmode="decimal"></label>
+<p class="muted">This rate stays in pounds per 1,000 square feet even when the area is in square meters. The page converts the area. About 0.5 to 1 is a common single application for many home lawns. Use the rate on your label.</p>
+</fieldset>
+<div class="actions">
+<button type="submit">Calculate</button>
+<button type="button" id="example">Fill the 5,000 sq ft example</button>
+</div>
+</form>
+<div id="results" aria-live="polite"></div>
+<noscript><p>Turn on JavaScript to calculate. The math runs on this page.</p></noscript>
+
+<h2>Assumptions</h2>
+<ul>
+<li>The three numbers are percent by weight, as printed on the bag.</li>
+<li>Phosphate means P2O5 and potash means K2O. Elemental phosphorus is P2O5 x 0.436, and elemental potassium is K2O x 0.830.</li>
+<li>1 square meter = 10.7639 square feet, from the international foot of 0.3048 m. 1 pound = 453.59237 grams.</li>
+<li>Bags to buy are rounded up to a whole bag.</li>
+<li>Spreader setting numbers are not estimated. Charts are specific to the spreader model.</li>
+</ul>
+
+<h2>Common questions</h2>
+<h3>What do the three numbers on a fertilizer bag mean?</h3>
+<p>They are percents by weight. The first is nitrogen (N), the second is phosphate (P2O5), and the third is potash (K2O). A 24-0-6 bag is 24 percent nitrogen by weight. The middle and last numbers are oxide forms, not elemental phosphorus and potassium.</p>
+<h3>How does this page turn a nitrogen rate into bags?</h3>
+<p>Pounds of nitrogen = (square feet / 1,000) x pounds of nitrogen per 1,000 square feet. Pounds of product = pounds of nitrogen / (nitrogen percent / 100). Bags to buy = that weight / the bag weight, rounded up to a whole bag. One square meter is converted as 10.7639 square feet.</p>
+<h3>What nitrogen rate should I type?</h3>
+<p>This page does not choose one. About 0.5 to 1 pound of nitrogen per 1,000 square feet is a common single application for many home lawns, and it still depends on the grass, the season, and the label. Follow the bag, and for a large lawn check with a soil test or your county extension office.</p>
+<h3>Why is there no spreader setting?</h3>
+<p>A setting number belongs to one spreader model and one walking speed. The page gives pounds of product per 1,000 square feet so you can find that rate on your bag's chart. A setting from a different spreader can apply much more or much less than you intended.</p>
+<h3>Is this a recommendation from Feedwise?</h3>
+<p>No. It only does the arithmetic for a rate you entered. It does not see your lawn, your soil, or the label limits. The Feedwise app can suggest a ratio and a rate from a photo, local soil, and the forecast. Either way, follow the product label.</p>
+
+<h2>Need a rate, not just the math?</h2>
+<p>Feedwise is an iPhone app that looks at a photo of your plant, lawn or crop and tells you which fertilizer ratio (N-P-K) to use, how much for your pots, garden or acreage, and when to apply it based on local soil and the weather forecast. These calculators only do the arithmetic for numbers you enter.</p>
+<p><a class="cta" href="https://apps.apple.com/app/id6820651667">Download Feedwise on the App Store</a></p>
+
+<p class="muted"><a href="./">Free tools</a> · <a href="../index.html">Support</a> · <a href="../pricing.html">Pricing</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="../terms.html">Terms of Use</a></p>
+</main>
+<script src="calc.js"></script>
+<script src="ui.js"></script>
+<script src="lawn.js"></script>
+</body>
+</html>

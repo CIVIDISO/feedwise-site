@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fertilizer Cost Comparison | Feedwise</title>
+<meta name="description" content="Compare fertilizers by cost per pound of nitrogen. Enter each product's price, package weight, and N-P-K. Phosphate and potash unit costs are included.">
+<link rel="canonical" href="https://cividiso.github.io/feedwise-site/tools/fertilizer-cost-comparison.html">
+<meta property="og:title" content="Fertilizer Cost Comparison | Feedwise">
+<meta property="og:description" content="Compare fertilizers by cost per pound of nitrogen. Enter each product's price, package weight, and N-P-K. Phosphate and potash unit costs are included.">
+<meta property="og:url" content="https://cividiso.github.io/feedwise-site/tools/fertilizer-cost-comparison.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is cost per pound of nitrogen calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the package price by the pounds of nitrogen in it. Pounds of nitrogen = package weight x (N percent / 100). A 20 lb bag of 10-10-10 holds 2 lb of nitrogen. At a sample price of $15, that is $7.50 per pound of nitrogen. The same price is also shown per kilogram of nitrogen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why can a low nitrogen price still be a poor buy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The rank ignores release speed, whether you need the phosphate and potash, how salty the product is, and what the label allows on food crops. It is only the price of the nitrogen in the packages you typed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I enter a liquid sold by the gallon?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter the price, the volume, and the pounds per gallon printed on the label. A percent on the label is by weight, so two products are not comparable until both are converted to pounds. If the label gives specific gravity instead, multiply it by 8.3454 to get pounds per US gallon. That 8.3454 is the weight, in pounds, of one US gallon of water."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the lowest result mean Feedwise recommends that product?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Feedwise does not sell fertilizer and is not paid to rank the products you enter. The note only means that row has the lowest cost per pound of nitrogen in your list."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are tax and shipping included?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if you included them in the price you typed. The page does not look up store prices, tax, or shipping."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+<nav class="site-nav" aria-label="Pages">
+<a href="../index.html">Support</a>
+<a href="../pricing.html">Pricing</a>
+<a href="../privacy.html">Privacy</a>
+<a href="../terms.html">Terms</a>
+<a href="./">Free tools</a>
+</nav>
+<p class="eyebrow">FEEDWISE</p>
+<h1>Fertilizer cost comparison</h1>
+<p>Compare products by the cost of the nitrogen in the package. Enter the price you would pay, the package size, and the N-P-K. The lowest number is only a price rank.</p>
+<nav class="tool-nav" aria-label="Calculators">
+<a href="lawn-fertilizer-calculator.html">Lawn</a>
+<a href="garden-npk-calculator.html">Garden</a>
+<a href="fertilizer-cost-comparison.html" aria-current="page">Cost</a>
+</nav>
+
+<h2>How to use this calculator</h2>
+<ol>
+<li>Enter the price you would actually pay for one package. Use the same currency for every row. This page does not convert currencies.</li>
+<li>Enter the net weight, or the volume plus the pounds per US gallon from the label.</li>
+<li>Enter the N-P-K. The first number is the percent nitrogen by weight.</li>
+<li>Add each product. Rows are sorted by cost per pound of nitrogen. A product with no nitrogen is listed, but it is not part of that ranking.</li>
+</ol>
+<p>Sample arithmetic, not store prices: a 20 lb bag of 10-10-10 at $15 contains 2 lb of nitrogen, which is $7.50 per pound of nitrogen. A 50 lb bag of 46-0-0 at $25 contains 23 lb of nitrogen, which is $1.09 per pound of nitrogen. The cheaper nitrogen can still be the wrong product if you needed phosphate or a slower release.</p>
+
+<h2>Calculator</h2>
+<form id="cost-form" autocomplete="off">
+<div class="fields">
+<label><span>Currency symbol</span><input id="currency" value="$" maxlength="8"></label>
+<label><span>Your rate, lb of N per 1,000 sq ft (optional)</span><input id="rate" inputmode="decimal"></label>
+</div>
+<p class="muted">If you enter a rate, each nitrogen product also shows what that rate would cost per 1,000 square feet. Leave it blank to compare packages only.</p>
+<div id="products"></div>
+<div class="actions">
+<button type="button" id="add">Add a product</button>
+<button type="submit">Compare</button>
+<button type="button" id="example">Fill the sample prices</button>
+</div>
+</form>
+<template id="product-template">
+<div class="product">
+<div class="fields">
+<label class="full"><span>Name, optional</span><input class="name" placeholder="e.g. 10-10-10"></label>
+<label><span>Price</span><input class="price" inputmode="decimal"></label>
+<label><span>Package is given as</span>
+<select class="mode">
+<option value="weight">weight</option>
+<option value="volume">volume</option>
+</select>
+</label>
+</div>
+<div class="fields weight-fields">
+<label><span>Package weight</span><input class="weight" inputmode="decimal"></label>
+<label><span>Unit</span>
+<select class="weight-unit">
+<option value="lb">pounds</option>
+<option value="kg">kilograms</option>
+</select>
+</label>
+</div>
+<div class="fields volume-fields" hidden>
+<label><span>Package volume</span><input class="volume" inputmode="decimal"></label>
+<label><span>Unit</span>
+<select class="volume-unit">
+<option value="gal">US gallons</option>
+<option value="L">liters</option>
+</select>
+</label>
+<label class="full"><span>Pounds per US gallon</span><input class="density" inputmode="decimal"></label>
+</div>
+<div class="npk">
+<label><span>N %</span><input class="n" inputmode="decimal"></label>
+<label><span>P2O5 %</span><input class="p" inputmode="decimal"></label>
+<label><span>K2O %</span><input class="k" inputmode="decimal"></label>
+</div>
+<button type="button" class="remove">Remove</button>
+</div>
+</template>
+<div id="results" aria-live="polite"></div>
+<noscript><p>Turn on JavaScript to compare. The math runs on this page.</p></noscript>
+
+<h2>Assumptions</h2>
+<ul>
+<li>Cost per pound of nitrogen = price / (package weight x nitrogen percent / 100). The same formula is used for phosphate (P2O5) and potash (K2O).</li>
+<li>A package sold by volume is converted with the pounds per US gallon you enter. One liter is 1/3.785 of a US gallon.</li>
+<li>Cost per kilogram of nitrogen = cost per pound x 2.2046, because a kilogram is 2.2046 pounds.</li>
+<li>Specific gravity is not entered on this page. Multiply it by 8.3454 yourself if the label gives gravity instead of pounds per gallon, or use the garden calculator's density helper and copy the number.</li>
+<li>Tax, shipping, and store prices are included only when you type them into the price.</li>
+</ul>
+
+<h2>Common questions</h2>
+<h3>How is cost per pound of nitrogen calculated?</h3>
+<p>Divide the package price by the pounds of nitrogen in it. Pounds of nitrogen = package weight x (N percent / 100). A 20 lb bag of 10-10-10 holds 2 lb of nitrogen. At a sample price of $15, that is $7.50 per pound of nitrogen. The same price is also shown per kilogram of nitrogen.</p>
+<h3>Why can a low nitrogen price still be a poor buy?</h3>
+<p>The rank ignores release speed, whether you need the phosphate and potash, how salty the product is, and what the label allows on food crops. It is only the price of the nitrogen in the packages you typed.</p>
+<h3>How do I enter a liquid sold by the gallon?</h3>
+<p>Enter the price, the volume, and the pounds per gallon printed on the label. A percent on the label is by weight, so two products are not comparable until both are converted to pounds. If the label gives specific gravity instead, multiply it by 8.3454 to get pounds per US gallon. That 8.3454 is the weight, in pounds, of one US gallon of water.</p>
+<h3>Does the lowest result mean Feedwise recommends that product?</h3>
+<p>No. Feedwise does not sell fertilizer and is not paid to rank the products you enter. The note only means that row has the lowest cost per pound of nitrogen in your list.</p>
+<h3>Are tax and shipping included?</h3>
+<p>Only if you included them in the price you typed. The page does not look up store prices, tax, or shipping.</p>
+
+<h2>Need a rate, not just the math?</h2>
+<p>Feedwise is an iPhone app that looks at a photo of your plant, lawn or crop and tells you which fertilizer ratio (N-P-K) to use, how much for your pots, garden or acreage, and when to apply it based on local soil and the weather forecast. These calculators only do the arithmetic for numbers you enter.</p>
+<p><a class="cta" href="https://apps.apple.com/app/id6820651667">Download Feedwise on the App Store</a></p>
+
+<p class="muted"><a href="./">Free tools</a> · <a href="../index.html">Support</a> · <a href="../pricing.html">Pricing</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="../terms.html">Terms of Use</a></p>
+</main>
+<script src="calc.js"></script>
+<script src="ui.js"></script>
+<script src="cost.js"></script>
+</body>
+</html>
